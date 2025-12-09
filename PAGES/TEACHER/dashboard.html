@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Головна | Викладач</title>
+</head>
+<body>
+    <h1 class="welcome-title">Панель викладача</h1>
+     <div class="logout-section">
+              <h3>Вихід з акаунта</h3>
+              <p>Після виходу вам потрібно буде знову увійти в систему.</p>
+              <button id="logout-btn" class="logout-btn">
+                🚪 Вийти з акаунта
+              </button>
+            </div>
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+    
+    <!-- Скрипт викладача -->
+    <script type="module" src="../../JS/pages/teacher/teacher.js" defer></script>
+
+       <!-- Скрипт налаштувань -->
+    <script src="../../JS/utils/logout.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вхід | Система коледжу</title>
+    <link rel="stylesheet" href="./CSS/pages/auth.css">
+    
+    <!-- Додаємо Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+    
+    <style>
+        .error-message {
+            color: #dc2626;
+            background: #fee2e2;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin: 10px 0;
+            display: none;
+            font-size: 14px;
+            border-left: 4px solid #dc2626;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 10px 0;
+        }
+        
+        .loading-spinner {
+            border: 3px solid #f3f4f6;
+            border-top: 3px solid #4f46e5;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .login-button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-left">
+            <div class="left-content">
+                <div class="logo">
+                    <div class="logo-icon">🎓</div>
+                    <span class="logo-text">N E V C</span>
+                </div>
+                <div class="illustration">
+                    <div class="illustration-item">
+                        <div class="item-icon">📅</div>
+                        <h3>Розклад занять</h3>
+                    </div>
+                    <div class="illustration-item">
+                        <div class="item-icon">🔔</div>
+                        <h3>Сповіщення</h3>
+                    </div>
+                    <div class="illustration-item">
+                        <div class="item-icon">👥</div>
+                        <h3>Спільнота</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="login-right">
+            <div class="login-form-wrapper">
+                <div class="form-header">
+                    <h1>Вхід в систему</h1>
+                    <p class="subtitle">Введіть свої облікові дані для доступу</p>
+                </div>
+
+                <div id="errorMessage" class="error-message"></div>
+                <div id="loading" class="loading">
+                    <div class="loading-spinner"></div>
+                    <p style="margin-top: 10px; color: #6b7280;">Вхід в систему...</p>
+                </div>
+
+                <form id="loginForm" class="login-form">
+                    <div class="input-group">
+                        <div class="input-with-icon">
+                            <div class="input-icon">📧</div>
+                            <input 
+                                id="email"
+                                type="email" 
+                                placeholder="student@nvec.edu.ua"
+                                class="form-input"
+                                required
+                                autocomplete="email"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="input-with-icon">
+                            <div class="input-icon">🔒</div>
+                            <input 
+                                id="password"
+                                type="password" 
+                                placeholder="Пароль"
+                                class="form-input"
+                                required
+                                autocomplete="current-password"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="rememberMe">
+                            <span class="checkmark"></span>
+                            <span class="checkbox-label">Запам'ятати мене</span>
+                        </label>
+                        <a href="#" class="forgot-password" id="forgotPassword">Забули пароль?</a>
+                    </div>
+
+                    <button type="submit" class="login-button" id="loginBtn">
+                        <span>Увійти</span>
+                        <div class="button-arrow">→</div>
+                    </button>
+                </form>
+            </div>
+
+            <div class="copyright">
+                <p>© 2025 Система управління коледжем</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Firebase конфігурація
+        const firebaseConfig = {
+            apiKey: "AIzaSyBpk7IlMYSCLnIiQLul-UENcCiYbIqGdfY",
+            authDomain: "nevc-s-nevc.firebaseapp.com",
+            projectId: "nevc-s-nevc",
+            storageBucket: "nevc-s-nevc.firebasestorage.app",
+            messagingSenderId: "912252280398",
+            appId: "1:912252280398:web:b674b8b1f03b2751366d1f",
+            measurementId: "G-KD77V0K3RT"
+        };
+
+        // Ініціалізація Firebase
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        const loginForm = document.getElementById('loginForm');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const loginBtn = document.getElementById('loginBtn');
+        const errorMessage = document.getElementById('errorMessage');
+        const loading = document.getElementById('loading');
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+            setTimeout(() => errorMessage.style.display = 'none', 5000);
+        }
+
+        function toggleLoading(show) {
+            if (show) {
+                loading.style.display = 'block';
+                loginBtn.disabled = true;
+                loginBtn.innerHTML = '<span>Завантаження...</span>';
+            } else {
+                loading.style.display = 'none';
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = '<span>Увійти</span><div class="button-arrow">→</div>';
+            }
+        }
+
+        async function getUserRole(userId) {
+            try {
+                const userDoc = await db.collection('users').doc(userId).get();
+                return userDoc.exists ? userDoc.data().role : null;
+            } catch (error) {
+                console.error('Помилка:', error);
+                return null;
+            }
+        }
+
+        function redirectByRole(role) {
+            const paths = {
+                'student': './PAGES/STUDENT/dashboard.html',
+                'teacher': './PAGES/TEACHER/dashboard.html',
+                'admin': './PAGES/ADMIN/dashboard.html'
+            };
+            window.location.href = paths[role] || './index.html';
+        }
+
+        loginForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+            
+            if (!email || !password) {
+                showError('Будь ласка, заповніть усі поля');
+                return;
+            }
+            
+            toggleLoading(true);
+            
+            try {
+                const userCredential = await auth.signInWithEmailAndPassword(email, password);
+                const user = userCredential.user;
+                const userRole = await getUserRole(user.uid);
+                
+                if (!userRole) {
+                    showError('Користувача не знайдено в базі даних');
+                    toggleLoading(false);
+                    return;
+                }
+                
+                localStorage.setItem('user', JSON.stringify({
+                    uid: user.uid,
+                    email: user.email,
+                    role: userRole
+                }));
+                
+                redirectByRole(userRole);
+                
+            } catch (error) {
+                let errorMsg = 'Помилка входу. Спробуйте ще раз.';
+                
+                switch (error.code) {
+                    case 'auth/user-not-found': errorMsg = 'Користувача не знайдено'; break;
+                    case 'auth/wrong-password': errorMsg = 'Невірний пароль'; break;
+                    case 'auth/invalid-email': errorMsg = 'Невірний формат email'; break;
+                    case 'auth/too-many-requests': errorMsg = 'Забагато спроб. Спробуйте пізніше'; break;
+                    case 'auth/user-disabled': errorMsg = 'Обліковий запис вимкнено'; break;
+                }
+                
+                showError(errorMsg);
+                toggleLoading(false);
+            }
+        });
+
+        // Перевірка чи користувач вже залогінений
+        auth.onAuthStateChanged(async (user) => {
+            if (user) {
+                const userRole = await getUserRole(user.uid);
+                if (userRole) {
+                    redirectByRole(userRole);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

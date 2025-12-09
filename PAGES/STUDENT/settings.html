@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Налаштування | Студент</title>
+
+    <link rel="stylesheet" href="../../CSS/reset.css" />
+    <link rel="stylesheet" href="../../CSS/main.css" />
+    <link rel="stylesheet" href="../../CSS/layouts/STUDENT/header.css" />
+    <link rel="stylesheet" href="../../CSS/layouts/STUDENT/sidebar.css" />
+    <link rel="stylesheet" href="../../CSS/layouts/STUDENT/footer.css" />
+    <link rel="stylesheet" href="../../CSS/pages/STUDENT/student.css" />
+    <link rel="stylesheet" href="../../CSS/pages/STUDENT/dashboard.css" />
+    <link rel="stylesheet" href="../../CSS/utils/responsive.css" />
+  </head>
+  <body>
+    <div id="header"></div>
+    <div class="main-wrapper">
+      <div id="sidebar"></div>
+      <main class="main-content">
+        <div class="content-wrapper">
+          <h1>Налаштування</h1>
+          <div class="long-content">
+            <div class="logout-section">
+              <h3>Вихід з акаунта</h3>
+              <p>Після виходу вам потрібно буде знову увійти в систему.</p>
+              <button id="logout-btn" class="logout-btn">
+                🚪 Вийти з акаунта
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <div id="footer"></div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+
+    <!-- Студентський скрипт -->
+    <script
+      type="module"
+      src="../../JS/pages/student/student.js"
+      defer
+    ></script>
+
+    <script src="../../JS/components/layouts/STUDENT/header.js" defer></script>
+    <script src="../../JS/components/layouts/STUDENT/sidebar.js" defer></script>
+    <script src="../../JS/components/layouts/STUDENT/footer.js" defer></script>
+    <script
+      src="../../JS/components/layouts/STUDENT/burger-menu.js"
+      defer
+    ></script>
+
+    <!-- Скрипт налаштувань -->
+    <script src="../../JS/utils/logout.js" defer></script>
+  </body>
+</html>

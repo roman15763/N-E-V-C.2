@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Створення та заповнення розкладу</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .step {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 5px;
+            border-left: 4px solid #4CAF50;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        button:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+        }
+        .status {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .loading {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Створення та заповнення розкладу</h1>
+        
+        <div class="info">
+            <strong>Проблема:</strong> Документ "1-КТ-24" не існує в колекції "rozklad"
+        </div>
+        
+        <!-- Крок 1: Створити документ -->
+        <div class="step">
+            <h3>📝 Крок 1: Створити документ</h3>
+            <p>Спочатку потрібно створити основний документ для групи 1-КТ-24</p>
+            <button id="createDocBtn">Створити документ "1-КТ-24"</button>
+            <div id="createDocStatus" class="status"></div>
+        </div>
+        
+        <!-- Крок 2: Заповнити понеділок -->
+        <div class="step">
+            <h3>📅 Крок 2: Заповнити понеділок (Monday)</h3>
+            <p>Понеділок вже має бути заповнений вручну. Якщо ні - заповніть тут:</p>
+            <button id="fillMondayBtn">Заповнити понеділок</button>
+            <div id="mondayStatus" class="status"></div>
+        </div>
+        
+        <!-- Крок 3: Заповнити решту днів -->
+        <div class="step">
+            <h3>📅 Крок 3: Заповнити решту днів</h3>
+            <p>Заповнити вівторок - неділю</p>
+            <button id="fillTuesdayBtn">Заповнити вівторок</button>
+            <button id="fillWednesdayBtn">Заповнити середу</button>
+            <button id="fillThursdayBtn">Заповнити четвер</button>
+            <button id="fillFridayBtn">Заповнити п'ятницю</button>
+            <button id="fillSaturdayBtn">Заповнити суботу (порожній)</button>
+            <button id="fillSundayBtn">Заповнити неділю (порожній)</button>
+            <div id="otherDaysStatus" class="status"></div>
+        </div>
+        
+        <!-- Крок 4: Заповнити все одразу -->
+        <div class="step">
+            <h3>⚡ Крок 4: Заповнити все одразу</h3>
+            <button id="fillAllBtn" style="background: #2196F3;">Заповнити весь тиждень</button>
+            <div id="allStatus" class="status"></div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+
+    <script>
+        // Firebase конфігурація
+        const firebaseConfig = {
+            apiKey: "AIzaSyBpk7IlMYSCLnIiQLul-UENcCiYbIqGdfY",
+            authDomain: "nevc-s-nevc.firebaseapp.com",
+            projectId: "nevc-s-nevc",
+            storageBucket: "nevc-s-nevc.firebasestorage.app",
+            messagingSenderId: "912252280398",
+            appId: "1:912252280398:web:b674b8b1f03b2751366d1f",
+            measurementId: "G-KD77V0K3RT"
+        };
+
+        // Ініціалізація Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        // Дані для заповнення
+        const scheduleData = {
+            // Основний документ
+            base: {
+                group: "1-КТ-24",
+                days: {
+                    monday: [], tuesday: [], wednesday: [], thursday: [],
+                    friday: [], saturday: [], sunday: []
+                }
+            },
+            
+            // Понеділок (якщо ще не заповнений)
+            monday: [
+                { time: "8:30 - 10:05", subject: "Математика", teacher: "Петров П.П.", room: "201" },
+                { time: "10:25 - 12:00", subject: "Фізика", teacher: "Коваленко К.К.", room: "102" },
+                { time: "12:20 - 13:55", subject: "Інформатика", teacher: "Іванова М.І.", room: "405" },
+                { time: "14:15 - 15:50", subject: "Хімія", teacher: "Сидоренко С.С.", room: "305" },
+                { time: "16:10 - 17:45", subject: "Фізкультура", teacher: "Ігнатенко І.І.", room: "Спортзал" }
+            ],
+            
+            // Решта днів
+            tuesday: [
+                { time: "8:30 - 10:05", subject: "Укр. мова", teacher: "Бондар Б.Б.", room: "103" },
+                { time: "10:25 - 12:00", subject: "Історія", teacher: "Шевченко Ш.Ш.", room: "104" },
+                { time: "12:20 - 13:55", subject: "Математика", teacher: "Петров П.П.", room: "201" },
+                { time: "14:15 - 15:50", subject: "Іноземна мова", teacher: "Антоненко А.А.", room: "106" },
+                { time: "16:10 - 17:45", subject: "Інформатика", teacher: "Іванова М.І.", room: "405" }
+            ],
+            wednesday: [
+                { time: "8:30 - 10:05", subject: "Фізика", teacher: "Коваленко К.К.", room: "102" },
+                { time: "10:25 - 12:00", subject: "Математика", teacher: "Петров П.П.", room: "201" },
+                { time: "12:20 - 13:55", subject: "Укр. література", teacher: "Бондар Б.Б.", room: "103" },
+                { time: "14:15 - 15:50", subject: "Хімія", teacher: "Сидоренко С.С.", room: "305" },
+                { time: "16:10 - 17:45", subject: "Технології", teacher: "Меліхов М.М.", room: "407" }
+            ],
+            thursday: [
+                { time: "8:30 - 10:05", subject: "Інформатика", teacher: "Іванова М.І.", room: "405" },
+                { time: "10:25 - 12:00", subject: "Математика", teacher: "Петров П.П.", room: "201" },
+                { time: "12:20 - 13:55", subject: "Фізика", teacher: "Коваленко К.К.", room: "102" },
+                { time: "14:15 - 15:50", subject: "Іноземна мова", teacher: "Антоненко А.А.", room: "106" },
+                { time: "16:10 - 17:45", subject: "Екологія", teacher: "Зелень З.З.", room: "108" }
+            ],
+            friday: [
+                { time: "8:30 - 10:05", subject: "Історія", teacher: "Шевченко Ш.Ш.", room: "104" },
+                { time: "10:25 - 12:00", subject: "Укр. мова", teacher: "Бондар Б.Б.", room: "103" },
+                { time: "12:20 - 13:55", subject: "Фізкультура", teacher: "Ігнатенко І.І.", room: "Спортзал" },
+                { time: "14:15 - 15:50", subject: "Технології", teacher: "Меліхов М.М.", room: "407" },
+                { time: "16:10 - 17:45", subject: "Класна година", teacher: "Куратор", room: "202" }
+            ],
+            saturday: [
+                { time: "8:30 - 10:05", subject: "Гуртки", teacher: "Різні викладачі", room: "Різні" },
+                { time: "10:25 - 12:00", subject: "Гуртки", teacher: "Різні викладачі", room: "Різні" },
+                { time: "12:20 - 13:55", subject: "", teacher: "", room: "" },
+                { time: "14:15 - 15:50", subject: "", teacher: "", room: "" },
+                { time: "16:10 - 17:45", subject: "", teacher: "", room: "" }
+            ],
+            sunday: [
+                { time: "8:30 - 10:05", subject: "", teacher: "", room: "" },
+                { time: "10:25 - 12:00", subject: "", teacher: "", room: "" },
+                { time: "12:20 - 13:55", subject: "", teacher: "", room: "" },
+                { time: "14:15 - 15:50", subject: "", teacher: "", room: "" },
+                { time: "16:10 - 17:45", subject: "", teacher: "", room: "" }
+            ]
+        };
+
+        // Функція для оновлення статусу
+        function updateStatus(elementId, message, type) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.className = `status ${type}`;
+            element.style.display = 'block';
+            
+            if (type === 'success') {
+                setTimeout(() => element.style.display = 'none', 3000);
+            }
+        }
+
+        // Функція для створення документа
+        async function createDocument() {
+            const button = document.getElementById('createDocBtn');
+            button.disabled = true;
+            
+            updateStatus('createDocStatus', 'Створення документа...', 'loading');
+            
+            try {
+                // Створюємо основний документ
+                await db.collection('rozklad').doc('1-КТ-24').set(scheduleData.base);
+                
+                updateStatus('createDocStatus', '✅ Документ успішно створено!', 'success');
+                console.log('Документ створено:', scheduleData.base);
+                
+            } catch (error) {
+                updateStatus('createDocStatus', `❌ Помилка: ${error.message}`, 'error');
+                console.error('Помилка створення документа:', error);
+            } finally {
+                button.disabled = false;
+            }
+        }
+
+        // Функція для заповнення дня
+        async function fillDay(dayName) {
+            const buttonId = `fill${dayName.charAt(0).toUpperCase() + dayName.slice(1)}Btn`;
+            const statusId = `${dayName}Status`;
+            
+            const button = document.getElementById(buttonId);
+            button.disabled = true;
+            
+            updateStatus(statusId, `Заповнення ${dayName}...`, 'loading');
+            
+            try {
+                // Оновлюємо конкретний день
+                await db.collection('rozklad').doc('1-КТ-24').update({
+                    [`days.${dayName}`]: scheduleData[dayName]
+                });
+                
+                updateStatus(statusId, `✅ ${dayName} успішно заповнено!`, 'success');
+                console.log(`${dayName} заповнено:`, scheduleData[dayName]);
+                
+            } catch (error) {
+                updateStatus(statusId, `❌ Помилка: ${error.message}`, 'error');
+                console.error(`Помилка заповнення ${dayName}:`, error);
+            } finally {
+                button.disabled = false;
+            }
+        }
+
+        // Функція для заповнення всіх днів
+        async function fillAllDays() {
+            const button = document.getElementById('fillAllBtn');
+            
+            button.disabled = true;
+            updateStatus('allStatus', 'Заповнення всього тижня...', 'loading');
+            
+            try {
+                // Спочатку перевіряємо чи документ існує
+                const doc = await db.collection('rozklad').doc('1-КТ-24').get();
+                
+                if (!doc.exists) {
+                    // Якщо документ не існує - створюємо
+                    await db.collection('rozklad').doc('1-КТ-24').set(scheduleData.base);
+                }
+                
+                // Оновлюємо всі дні
+                await db.collection('rozklad').doc('1-КТ-24').update({
+                    'days.monday': scheduleData.monday,
+                    'days.tuesday': scheduleData.tuesday,
+                    'days.wednesday': scheduleData.wednesday,
+                    'days.thursday': scheduleData.thursday,
+                    'days.friday': scheduleData.friday,
+                    'days.saturday': scheduleData.saturday,
+                    'days.sunday': scheduleData.sunday
+                });
+                
+                updateStatus('allStatus', '✅ Весь тиждень успішно заповнено!', 'success');
+                console.log('Весь тиждень заповнено');
+                
+            } catch (error) {
+                updateStatus('allStatus', `❌ Помилка: ${error.message}`, 'error');
+                console.error('Помилка заповнення тижня:', error);
+            } finally {
+                button.disabled = false;
+            }
+        }
+
+        // Додаємо обробники подій
+        document.addEventListener('DOMContentLoaded', () => {
+            // Крок 1
+            document.getElementById('createDocBtn').addEventListener('click', createDocument);
+            
+            // Крок 2
+            document.getElementById('fillMondayBtn').addEventListener('click', () => fillDay('monday'));
+            
+            // Крок 3
+            document.getElementById('fillTuesdayBtn').addEventListener('click', () => fillDay('tuesday'));
+            document.getElementById('fillWednesdayBtn').addEventListener('click', () => fillDay('wednesday'));
+            document.getElementById('fillThursdayBtn').addEventListener('click', () => fillDay('thursday'));
+            document.getElementById('fillFridayBtn').addEventListener('click', () => fillDay('friday'));
+            document.getElementById('fillSaturdayBtn').addEventListener('click', () => fillDay('saturday'));
+            document.getElementById('fillSundayBtn').addEventListener('click', () => fillDay('sunday'));
+            
+            // Крок 4
+            document.getElementById('fillAllBtn').addEventListener('click', fillAllDays);
+        });
+    </script>
+</body>
+</html>

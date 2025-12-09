@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Розклад | Студент</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../CSS/reset.css">
+    <link rel="stylesheet" href="../../CSS/main.css">
+    <link rel="stylesheet" href="../../CSS/layouts/STUDENT/header.css">
+    <link rel="stylesheet" href="../../CSS/layouts/STUDENT/sidebar.css">
+    <link rel="stylesheet" href="../../CSS/layouts/STUDENT/footer.css">
+    <link rel="stylesheet" href="../../CSS/pages/STUDENT/student.css">
+    <link rel="stylesheet" href="../../CSS/pages/STUDENT/schedule.css">
+    <link rel="stylesheet" href="../../CSS/utils/responsive.css">
+</head>
+<body>
+    <div id="header"></div>
+    <div class="main-wrapper">
+        <div id="sidebar"></div>
+        <main class="main-content">
+            <div class="content-wrapper">
+                <h1 class="welcome-title">Мій розклад</h1>
+                <p id="group-display" class="group-info">Завантаження...</p>
+                
+                <div class="long-content">
+                    <!-- Тут завантажиться розклад -->
+                    <div id="schedule-container" class="schedule-container">
+                        <div class="loading-schedule">
+                            <div class="loader-spinner"></div>
+                            <p>Завантаження розкладу...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <div id="footer"></div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+
+    <!-- JavaScript -->
+    <script type="module" src="../../JS/pages/student/student.js" defer></script>
+    <script src="../../JS/components/layouts/STUDENT/header.js" defer></script>
+    <script src="../../JS/components/layouts/STUDENT/sidebar.js" defer></script>
+    <script src="../../JS/components/layouts/STUDENT/footer.js" defer></script>
+    <script src="../../JS/components/layouts/STUDENT/burger-menu.js" defer></script>
+    
+    <!-- Спеціальний скрипт для розкладу -->
+    <script src="../../JS/pages/student/schedule.js" defer></script>
+</body>
+</html>
