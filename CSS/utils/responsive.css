@@ -1,0 +1,586 @@
+/* ============================================
+   АДАПТИВНІ СТИЛІ ДЛЯ ВСІХ ПРИСТРОЇВ
+   ============================================ */
+
+/* --------------------------------------------------
+   1. ПЛАНШЕТИ (768px - 1023px)
+   -------------------------------------------------- */
+@media (max-width: 1023px) and (min-width: 768px) {
+    /* Сайдбар зменшується */
+    #sidebar {
+       
+    }
+    
+    .main-content {
+        margin-left: 0;
+        padding: 30px;
+    }
+    
+    /* Хедер адаптується */
+    .header-content {
+        padding: 0 25px;
+    }
+    
+    .logo {
+        font-size: 22px;
+    }
+    
+    .profile-btn {
+        padding: 6px 15px;
+    }
+    
+    .avatar {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+    }
+    
+    .name {
+        font-size: 14px;
+    }
+    
+    .role {
+        font-size: 12px;
+    }
+    
+    /* Контент */
+    h1 {
+        font-size: 36px;
+    }
+    
+    p {
+        font-size: 18px;
+    }
+    
+    .menu-item {
+        padding: 15px 20px;
+        font-size: 15px;
+    }
+    
+    .burger-menu-btn {
+        display: none; /* На планшетах не показуємо бургер */
+    }
+}
+
+/* --------------------------------------------------
+   2. МОБІЛЬНІ (481px - 767px) - БУРГЕР МЕНЮ
+   -------------------------------------------------- */
+@media (max-width: 767px) and (min-width: 481px) {
+    /* Показуємо кнопку бургер-меню */
+    .burger-menu-btn {
+        display: flex !important;
+        margin-right: 15px;
+        z-index: 1002;
+    }
+    
+    /* Хедер компактний */
+    .header-content {
+        padding: 0 20px;
+    }
+    
+    .logo {
+        font-size: 20px;
+        margin-left: 0;
+    }
+    
+    /* САЙДБАР - МОБІЛЬНА ВЕРСІЯ */
+    #sidebar {
+        position: fixed !important;
+        top: 80px !important;
+        left: -280px !important; /* Початково прихований */
+        width: 280px !important;
+        height: calc(100vh - 140px) !important; /* Висота мінус хедер і футер */
+        background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+        z-index: 1001 !important;
+        transition: left 0.3s ease !important;
+        box-shadow: 10px 0 40px rgba(102, 126, 234, 0.15) !important;
+        border-right: 1px solid rgba(102, 126, 234, 0.1) !important;
+        overflow-y: auto !important;
+        margin: 0 !important;
+    }
+    
+    /* Коли сайдбар відкритий */
+    #sidebar.active {
+        left: 0 !important;
+            overflow-y: hidden; /* вимкнути вертикальну прокрутку */
+    overflow-x: hidden; /* вимкнути горизонтальну */
+    }
+    
+    /* Оверлей для затемнення фону */
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        top: 80px;
+        left: 0;
+        right: 0;
+        bottom: 60px;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+        backdrop-filter: blur(2px);
+    }
+    
+    #sidebar.active + .sidebar-overlay {
+        display: block;
+    }
+    
+    /* Основной контент */
+    .main-content {
+        padding: 25px;
+        margin-left: 0;
+        border-radius: 0;
+        width: 100%;
+    }
+    
+    .content-wrapper {
+        padding: 0 15px;
+    }
+    
+    h1 {
+        font-size: 32px;
+    }
+    
+    p {
+        font-size: 16px;
+    }
+    
+    /* Профіль компактний */
+    .profile-btn {
+        padding: 5px 10px;
+    }
+    
+    .avatar {
+        width: 35px;
+        height: 35px;
+        font-size: 18px;
+    }
+    
+    .user-info {
+        display: none; /* Ховаємо текст на мобільних */
+    }
+    
+    /* Меню в сайдбарі */
+    .menu {
+        flex-direction: column;
+        padding: 20px !important;
+    }
+    
+    .menu-item {
+        padding: 12px 15px;
+        font-size: 14px;
+        margin-bottom: 8px;
+        justify-content: flex-start;
+        width: 100%;
+    }
+    
+    .menu-item .nav-text {
+        display: inline-block;
+    }
+    
+    .long-content {
+        padding: 20px;
+        margin-top: 30px;
+    }
+}
+
+/* --------------------------------------------------
+   3. МОБІЛЬНІ МАЛЕНЬКІ (до 480px)
+   -------------------------------------------------- */
+@media (max-width: 480px) {
+    body {
+        overflow-x: hidden;
+    }
+    
+    /* БУРГЕР-МЕНЮ для малих екранів */
+    .burger-menu-btn {
+        display: flex !important;
+        margin-right: 10px;
+        width: 40px;
+        height: 40px;
+        padding: 8px;
+        font-size: 18px;
+        z-index: 1002;
+    }
+    
+    /* Хедер дуже компактний */
+    .header-content {
+        padding: 0 15px;
+    }
+    
+    .logo {
+        font-size: 18px;
+        margin-left: 5px;
+    }
+    
+    .logo-icon {
+        font-size: 28px;
+    }
+    
+    /* САЙДБАР - ще вужчий */
+    #sidebar {
+        width: 250px !important;
+        left: -250px !important;
+        top: 80px !important;
+        height: calc(100vh - 140px) !important;
+    }
+    
+    #sidebar.active {
+        left: 0 !important;
+    }
+    
+    /* Оверлей для малих екранів */
+    .sidebar-overlay {
+        top: 80px;
+        bottom: 60px;
+    }
+    
+    /* Контент */
+    .main-content {
+        padding: 20px 15px;
+    }
+    
+    .content-wrapper {
+        padding: 0;
+    }
+    
+    h1 {
+        font-size: 28px;
+        line-height: 1.3;
+    }
+    
+    p {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+    
+    /* Профіль тільки іконка */
+    .profile-btn {
+        padding: 5px;
+        min-width: 45px;
+        justify-content: center;
+    }
+    
+    .avatar {
+        width: 35px;
+        height: 35px;
+        margin: 0;
+        font-size: 16px;
+    }
+    
+    .user-info {
+        display: none !important;
+    }
+    
+    /* Меню в сайдбарі */
+    .sidebar-nav {
+        padding: 15px !important;
+    }
+    
+    .menu {
+        gap: 5px;
+    }
+    
+    .menu-item {
+        padding: 12px 15px;
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+    
+    /* Футер */
+    .footer-content {
+        padding: 0 15px;
+    }
+    
+    .footer-content p {
+        font-size: 12px;
+        text-align: center;
+    }
+    
+    .long-content {
+        padding: 15px;
+        margin-top: 25px;
+        height: 600px;
+    }
+}
+
+/* --------------------------------------------------
+   4. ДУЖЕ МАЛІ ЕКРАНИ (до 360px)
+   -------------------------------------------------- */
+@media (max-width: 360px) {
+    .header-content {
+        padding: 0 10px;
+    }
+    
+    .logo {
+        font-size: 16px;
+    }
+    
+    .burger-menu-btn {
+        width: 36px;
+        height: 36px;
+        padding: 6px;
+        font-size: 16px;
+        margin-right: 5px;
+    }
+    
+    #sidebar {
+        width: 220px !important;
+        left: -220px !important;
+    }
+    
+    .profile-btn {
+        min-width: 40px;
+        padding: 4px;
+    }
+    
+    .avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+    }
+    
+    .main-content {
+        padding: 15px 10px;
+    }
+    
+    h1 {
+        font-size: 24px;
+    }
+    
+    p {
+        font-size: 15px;
+    }
+    
+    .menu-item {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+}
+
+/* --------------------------------------------------
+   5. НАДМАЛІ ЕКРАНИ (до 320px - iPhone 5/SE)
+   -------------------------------------------------- */
+@media (max-width: 320px) {
+    .header-content {
+        padding: 0 8px;
+    }
+    
+    .logo {
+        font-size: 14px;
+    }
+    
+    .burger-menu-btn {
+        width: 34px;
+        height: 34px;
+        padding: 5px;
+        font-size: 14px;
+    }
+    
+    #sidebar {
+        width: 200px !important;
+        left: -200px !important;
+    }
+    
+    .profile-btn {
+        min-width: 35px;
+    }
+    
+    .avatar {
+        width: 30px;
+        height: 30px;
+        font-size: 12px;
+    }
+    
+    .main-content {
+        padding: 12px 8px;
+    }
+    
+    h1 {
+        font-size: 22px;
+    }
+    
+    .menu-item {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+}
+
+/* --------------------------------------------------
+   6. ЛАНДШАФТНА ОРІЄНТАЦІЯ
+   -------------------------------------------------- */
+@media (max-height: 600px) and (orientation: landscape) {
+    #sidebar {
+        height: calc(100vh - 100px) !important;
+    }
+    
+    .sidebar-overlay {
+        height: calc(100vh - 100px);
+        bottom: 40px;
+    }
+    
+    .main-content {
+        height: calc(100vh - 100px);
+        padding: 20px;
+    }
+    
+    .menu-item {
+        padding: 10px 15px;
+        margin-bottom: 5px;
+    }
+    
+    h1 {
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+    
+    p {
+        margin-bottom: 20px;
+    }
+}
+
+/* --------------------------------------------------
+   7. ВИСОКА РОЗДІЛЬНА ЗДАТНІСТЬ (РЕТИНА)
+   -------------------------------------------------- */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    /* Плавніші тіні для ретини */
+    #sidebar {
+        box-shadow: 10px 0 60px rgba(102, 126, 234, 0.15) !important;
+    }
+    
+    .main-content {
+        box-shadow: -5px 0 40px rgba(0, 0, 0, 0.05);
+    }
+    
+    .menu-item {
+        border-width: 0.5px;
+    }
+}
+
+/* --------------------------------------------------
+   8. ТЕМНА ТЕМА (якщо буде потрібно)
+   -------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+    /* Можна додати темну тему пізніше */
+    /* Наприклад:
+    .main-content {
+        background: #1a1a1a;
+        color: #ffffff;
+    }
+    */
+}
+
+/* --------------------------------------------------
+   9. ПРИНТЕР ВЕРСІЯ
+   -------------------------------------------------- */
+@media print {
+    #header,
+    #sidebar,
+    #footer,
+    .burger-menu-btn,
+    .sidebar-overlay,
+    .menu-item::after,
+    .menu-item:hover::after {
+        display: none !important;
+    }
+    
+    .main-content {
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+        color: black !important;
+        margin: 0 !important;
+        width: 100% !important;
+    }
+    
+    h1 {
+        color: black !important;
+        background: none !important;
+        -webkit-text-fill-color: black !important;
+    }
+    
+    .long-content {
+        background: none !important;
+        border: 1px solid #ddd;
+    }
+}
+
+/* --------------------------------------------------
+   10. СПЕЦІАЛЬНІ ПРАВИЛА ДЛЯ IOS SAFARI
+   -------------------------------------------------- */
+@supports (-webkit-touch-callout: none) {
+    /* iOS специфічні стилі */
+    #sidebar {
+        height: calc(100vh - 140px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+    
+    .main-content {
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+    
+    .student-footer {
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+}
+
+/* --------------------------------------------------
+   11. СПЕЦІАЛЬНІ ПРАВИЛА ДЛЯ ANDROID CHROME
+   -------------------------------------------------- */
+@media screen and (hover: none) and (pointer: coarse) {
+    /* Для сенсорних пристроїв */
+    .menu-item {
+        min-height: 44px; /* Мінімальна висота для дотику */
+    }
+    
+    .burger-menu-btn {
+        min-width: 44px;
+        min-height: 44px;
+    }
+    
+    .profile-btn {
+        min-height: 44px;
+    }
+}
+
+
+
+
+
+
+
+
+
+/* В кінці файлу responsive.css додаємо: */
+
+/* Специфічні стилі для mobile-sidebar */
+.mobile-sidebar {
+    /* Базова позиція для десктопу */
+    position: relative;
+    left: 0;
+    transition: left 0.3s ease;
+}
+
+/* Мобільна версія */
+@media (max-width: 767px) {
+    .mobile-sidebar {
+        position: fixed !important;
+        top: 80px !important;
+        left: -280px !important;
+        width: 280px !important;
+        height: calc(100vh - 140px) !important;
+        z-index: 1001 !important;
+    }
+    
+    .mobile-sidebar.active {
+        left: 0 !important;
+    }
+    
+    /* Приховуємо оверлей з JavaScript коду, якщо він є */
+    .sidebar-overlay {
+        display: none;
+    }
+    
+    .mobile-sidebar.active ~ .sidebar-overlay {
+        display: block;
+    }
+}

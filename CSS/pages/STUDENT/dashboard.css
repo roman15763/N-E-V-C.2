@@ -1,0 +1,29 @@
+/* Стилі ТІЛЬКИ для головної сторінки студента */
+
+.dashboard h1 {
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -1px;
+    line-height: 1.2;
+}
+
+.dashboard p {
+    font-size: 20px;
+    color: #6b7280;
+    margin-bottom: 40px;
+    max-width: 600px;
+    line-height: 1.6;
+}
+
+.long-content {
+    height: 800px;
+    background: linear-gradient(180deg, transparent, rgba(102, 126, 234, 0.05));
+    border-radius: 20px;
+    margin-top: 40px;
+    padding: 30px;
+}

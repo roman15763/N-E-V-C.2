@@ -1,0 +1,34 @@
+<aside class="student-sidebar">
+    <nav class="sidebar-nav">
+        <ul class="menu">
+            <li><a href="dashboard.html" class="menu-item">🏠 Головна</a></li>
+            <li><a href="schedule.html" class="menu-item">📅 Розклад</a></li>
+            <li><a href="news.html" class="menu-item">📢 Новини</a></li>
+            <li><a href="#" class="menu-item">📋 Журнал</a></li>
+            
+            <!-- Додаємо нові кнопки -->
+            <li><a href="info.html" class="menu-item">ℹ️ Інформація</a></li>
+              <li><a href="group.html" class="menu-item">👥 Група</a></li>
+            
+            <li><a href="profile.html" class="menu-item">👤 Профіль</a></li>
+            <li><a href="settings.html" class="menu-item">⚙️ Налаштування</a></li>
+        </ul>
+    </nav>
+</aside>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const currentPath = window.location.pathname;
+        const currentPage = currentPath.split('/').pop().replace('.html', '');
+        
+        const menuItems = document.querySelectorAll('.menu-item');
+        menuItems.forEach(item => {
+            item.classList.remove('active');
+        });
+        
+        const activeItem = document.querySelector(`.menu-item[href*="${currentPage}"]`);
+        if (activeItem) {
+            activeItem.classList.add('active');
+        }
+    });
+</script>
